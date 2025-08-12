@@ -54,7 +54,7 @@ def RegisterView(request):
                             
     return render(request,'schools/register.html')
 
-@never_cache
+
 def LoginView(request):
     if request.user.is_authenticated:
         return redirect('home')
