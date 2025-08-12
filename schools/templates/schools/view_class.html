@@ -1,0 +1,51 @@
+{% extends "schools/base.html" %}
+
+{% block content %}
+<h3 class="text-center m-4">{{name}}</h3>
+
+<div class="d-flex mb-4">
+    <a class="btn btn-outline-primary me-2" href="{% url 'home' %}">
+      <i class="fa-solid fa-list"></i> All Schools
+    </a>
+    <a href="{% url 'add-student' school.id %}" class="btn btn-success">Add Student</a>
+    </a>
+  </div>
+
+
+{% if success %}
+  <div class="alert alert-success" role="alert">
+    School updated successfully!
+    <a href="{% url 'home' %}" class="alert-link">Back to Home</a>
+  </div>
+{% endif %}
+
+ <div class="row">
+    {% if students %}
+      {% for student in students %}
+        <div class="col-md-4 mb-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-body"> 
+              <h5 class="card-title">Roll number :{{ student.student_number }}</h5>
+              <p class="card-text">Name : {{ student.first_name }}</p>
+              <p class="card-text">Last name : {{ student.last_name }}</p>
+              <p class="card-text">Email : {{ student.email }}</p>
+              <p class="card-text">Course : {{ student.course }}</p>
+              <a href="{% url 'edit-student' student.id %}" class="btn btn-primary">Edite</a>
+              <!-- Trigger Button to Open Modal -->
+              <a type="button" class="btn btn-danger" href="{% url 'delete-student' student.id %}">Delete</a>
+                
+            
+
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <p class="text-muted">No schools available.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends 'schools/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+  
+  <!-- Navigation Buttons -->
+  <div class="d-flex mb-4">
+    <a class="btn btn-outline-primary me-2" href="{% url 'home' %}">
+      <i class="fa-solid fa-list"></i> All Schools
+    </a>
+    <a class="btn btn-outline-success" href="{% url 'add-school' %}">
+      <i class="fa-solid fa-plus"></i> Add School
+    </a>
+  </div>
+
+  <!-- School List -->
+  <div class="row">
+    {% if schools %}
+      {% for school in schools %}
+        <div class="col-md-4 mb-3">
+          <div class="card shadow-sm h-100">
+            <div class="card-body">
+              <h5 class="card-title">{{ school.name }}</h5>
+              <p class="card-text">{{ school.location }}</p>
+              <a href="{% url 'view-class' school.id %}" class="btn btn-primary">View Classes</a>
+              <a href="{% url 'edit' school.id %}" class="btn btn-primary">Edite</a>
+              <!-- Trigger Button to Open Modal -->
+              <a type="button" class="btn btn-danger" href="{% url 'delete' school.id %}">Delete</a>
+                
+            
+
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <div class="col-12">
+        <p class="text-muted">No schools available.</p>
+      </div>
+    {% endif %}
+  </div>
+
+</div>
+
+<!--modal - Delete_school -->
+
+
+       <div class="modal" id="delete{{school.id}}" tabindex="-1" aria-labelledby="mymodalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          school: {{school.name}} {{school.locations}}
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p>Are you sure you want to remove this school?</p>
+      </div>
+
+
+      <!-- </td> -->
+
+  </tbody>
+</table>
+    </p>
+  </div>
+</div>
+       
+
+{% endblock %}
